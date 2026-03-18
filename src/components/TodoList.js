@@ -1,7 +1,11 @@
-function TodoList({ $target, intialState, onDelete, onToggle }) {
+import { getItem } from "../Storage.js";
+import TodoItem from "./TodoItem.js";
+
+function TodoList({ $target, initalState, onDelete, onToggle }) {
   const $list = document.createElement("div");
   $target.appendChild($list);
-  this.state = intialState;
+
+  this.state = getItem("todos", initalState);
 
   this.setState = (nextState) => {
     this.state = nextState;
@@ -9,8 +13,6 @@ function TodoList({ $target, intialState, onDelete, onToggle }) {
   };
 
   this.render = () => {
-    this.state = intialState;
-
     this.setState = (nextState) => {
       this.state = nextState;
       this.render();
@@ -27,21 +29,15 @@ function TodoList({ $target, intialState, onDelete, onToggle }) {
     });
 
     this.render = () => {
-      $list.innerHTML = `
-        <ul>
-            ${this.state
-              .map(
-                (item) => `<li><input 
-                    type="checkbox" 
-                    data-id="${item.id}" 
-                    class="toggle_btn"
-                />${item.id} / 
-                <span>${item.text}</span>
-            <button data-id="${item.id}" class="del_btn">❌</button></li>`,
-              )
-              .join("")}
-        </ul>
-    `;
+      $list.innerHTML = ``;
+      const $ul = document.createElement("ul");
+
+      console.log(this.state);
+      this.state.forEach((item) => {
+        new TodoItem({ $target: $ul, item });
+      });
+
+      $list.appendChild($ul);
     };
 
     this.render();
